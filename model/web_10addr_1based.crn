@@ -1,0 +1,455 @@
+directive simulation {final=1; points=1; plots=[sp_1; sp_2]; }
+directive simulator deterministic
+directive parameters [
+  kon = 0.0003;
+  migration = 500;
+  closure = 500;
+  off_long = 0.1;
+  off_short = 40;
+  off_extension = 100;
+  kcapture = 0.09;
+  off_capture = 0.1;
+]
+
+| 5 sp_3
+| 5 sp_4
+| 1 sp_5
+| 1 sp_6
+| 20 sp_16
+| 20 sp_19
+| 20 sp_22
+| 20 sp_25
+| 20 sp_28
+| 20 sp_31
+| 20 sp_34
+| 20 sp_37
+| 20 sp_40
+| 20 sp_43
+| sp_10 + sp_14 ->{kon} sp_363
+| sp_9 + sp_13 ->{kon} sp_362
+| sp_8 + sp_12 ->{kon} sp_361
+| sp_7 + sp_11 ->{kon} sp_360
+| sp_2 + sp_46 ->{kon} sp_48
+| sp_1 + sp_45 ->{kon} sp_47
+| sp_6 + sp_10 <->{kon}{off_long} sp_359
+| sp_5 + sp_9 <->{kon}{off_long} sp_358
+| sp_4 + sp_8 <->{kon}{off_long} sp_357
+| sp_3 + sp_7 <->{kon}{off_long} sp_356
+| sp_1 + sp_15 <->{kon}{off_long} sp_355
+| sp_1 + sp_18 <->{kon}{off_long} sp_354
+| sp_1 + sp_21 <->{kon}{off_long} sp_353
+| sp_1 + sp_24 <->{kon}{off_long} sp_352
+| sp_1 + sp_27 <->{kon}{off_long} sp_351
+| sp_1 + sp_30 <->{kon}{off_long} sp_350
+| sp_1 + sp_33 <->{kon}{off_long} sp_349
+| sp_1 + sp_36 <->{kon}{off_long} sp_348
+| sp_1 + sp_39 <->{kon}{off_long} sp_347
+| sp_1 + sp_42 <->{kon}{off_long} sp_346
+| sp_2 + sp_0 <->{kon}{off_long} sp_345
+| sp_359 <->{migration}{migration} sp_344
+| sp_358 <->{migration}{migration} sp_343
+| sp_357 <->{migration}{migration} sp_342
+| sp_356 <->{migration}{migration} sp_341
+| sp_355 <->{migration}{migration} sp_340
+| sp_354 <->{migration}{migration} sp_339
+| sp_353 <->{migration}{migration} sp_338
+| sp_352 <->{migration}{migration} sp_337
+| sp_351 <->{migration}{migration} sp_336
+| sp_350 <->{migration}{migration} sp_335
+| sp_349 <->{migration}{migration} sp_334
+| sp_348 <->{migration}{migration} sp_333
+| sp_347 <->{migration}{migration} sp_332
+| sp_346 <->{migration}{migration} sp_331
+| sp_345 <->{migration}{migration} sp_330
+| sp_344 <->{off_long}{kon} sp_2 + sp_329
+| sp_343 <->{off_long}{kon} sp_2 + sp_328
+| sp_342 <->{off_long}{kon} sp_1 + sp_327
+| sp_341 <->{off_long}{kon} sp_1 + sp_326
+| sp_340 <->{off_long}{kon} sp_325 + sp_324
+| sp_339 <->{off_long}{kon} sp_323 + sp_322
+| sp_338 <->{off_long}{kon} sp_321 + sp_320
+| sp_337 <->{off_long}{kon} sp_319 + sp_318
+| sp_336 <->{off_long}{kon} sp_317 + sp_316
+| sp_335 <->{off_long}{kon} sp_315 + sp_314
+| sp_334 <->{off_long}{kon} sp_313 + sp_312
+| sp_333 <->{off_long}{kon} sp_311 + sp_310
+| sp_332 <->{off_long}{kon} sp_309 + sp_308
+| sp_331 <->{off_long}{kon} sp_307 + sp_306
+| sp_330 <->{off_capture}{kcapture} sp_305 + sp_304
+| sp_329 + sp_14 <->{kon}{off_long} sp_303
+| sp_303 ->{migration} sp_249 + sp_363
+| sp_329 + sp_48 <->{kon}{off_long} sp_302
+| sp_328 + sp_13 <->{kon}{off_long} sp_301
+| sp_301 ->{migration} sp_247 + sp_362
+| sp_328 + sp_48 <->{kon}{off_long} sp_300
+| sp_327 + sp_12 <->{kon}{off_long} sp_299
+| sp_299 ->{migration} sp_245 + sp_361
+| sp_327 + sp_47 <->{kon}{off_long} sp_298
+| sp_326 + sp_11 <->{kon}{off_long} sp_297
+| sp_297 ->{migration} sp_243 + sp_360
+| sp_326 + sp_47 <->{kon}{off_long} sp_296
+| sp_325 + sp_16 <->{kon}{off_long} sp_295
+| sp_295 ->{migration} sp_241 + sp_17
+| sp_326 + sp_324 <->{kon}{off_long} sp_294
+| sp_327 + sp_324 <->{kon}{off_long} sp_293
+| sp_323 + sp_19 <->{kon}{off_long} sp_292
+| sp_292 ->{migration} sp_238 + sp_20
+| sp_326 + sp_322 <->{kon}{off_long} sp_291
+| sp_327 + sp_322 <->{kon}{off_long} sp_290
+| sp_321 + sp_22 <->{kon}{off_long} sp_289
+| sp_289 ->{migration} sp_235 + sp_23
+| sp_326 + sp_320 <->{kon}{off_long} sp_288
+| sp_327 + sp_320 <->{kon}{off_long} sp_287
+| sp_319 + sp_25 <->{kon}{off_long} sp_286
+| sp_286 ->{migration} sp_232 + sp_26
+| sp_326 + sp_318 <->{kon}{off_long} sp_285
+| sp_327 + sp_318 <->{kon}{off_long} sp_284
+| sp_317 + sp_28 <->{kon}{off_long} sp_283
+| sp_283 ->{migration} sp_229 + sp_29
+| sp_326 + sp_316 <->{kon}{off_long} sp_282
+| sp_327 + sp_316 <->{kon}{off_long} sp_281
+| sp_315 + sp_31 <->{kon}{off_long} sp_280
+| sp_280 ->{migration} sp_226 + sp_32
+| sp_326 + sp_314 <->{kon}{off_long} sp_279
+| sp_327 + sp_314 <->{kon}{off_long} sp_278
+| sp_313 + sp_34 <->{kon}{off_long} sp_277
+| sp_277 ->{migration} sp_223 + sp_35
+| sp_326 + sp_312 <->{kon}{off_long} sp_276
+| sp_327 + sp_312 <->{kon}{off_long} sp_275
+| sp_311 + sp_37 <->{kon}{off_long} sp_274
+| sp_274 ->{migration} sp_220 + sp_38
+| sp_326 + sp_310 <->{kon}{off_long} sp_273
+| sp_327 + sp_310 <->{kon}{off_long} sp_272
+| sp_309 + sp_40 <->{kon}{off_long} sp_271
+| sp_271 ->{migration} sp_217 + sp_41
+| sp_326 + sp_308 <->{kon}{off_long} sp_270
+| sp_327 + sp_308 <->{kon}{off_long} sp_269
+| sp_307 + sp_43 <->{kon}{off_long} sp_268
+| sp_268 ->{migration} sp_214 + sp_44
+| sp_326 + sp_306 <->{kon}{off_long} sp_267
+| sp_327 + sp_306 <->{kon}{off_long} sp_266
+| sp_326 + sp_305 <->{kcapture}{off_capture} sp_265
+| sp_327 + sp_305 <->{kcapture}{off_capture} sp_264
+| sp_15 + sp_305 <->{kcapture}{off_capture} sp_263
+| sp_18 + sp_305 <->{kcapture}{off_capture} sp_262
+| sp_21 + sp_305 <->{kcapture}{off_capture} sp_261
+| sp_24 + sp_305 <->{kcapture}{off_capture} sp_260
+| sp_27 + sp_305 <->{kcapture}{off_capture} sp_259
+| sp_30 + sp_305 <->{kcapture}{off_capture} sp_258
+| sp_33 + sp_305 <->{kcapture}{off_capture} sp_257
+| sp_36 + sp_305 <->{kcapture}{off_capture} sp_256
+| sp_39 + sp_305 <->{kcapture}{off_capture} sp_255
+| sp_42 + sp_305 <->{kcapture}{off_capture} sp_254
+| sp_45 + sp_305 <->{kcapture}{off_capture} sp_253
+| sp_328 + sp_304 <->{kon}{off_long} sp_252
+| sp_329 + sp_304 <->{kon}{off_long} sp_251
+| sp_1 + sp_304 <->{kcapture}{off_capture} sp_250
+| sp_250 ->{migration} sp_209 + sp_208
+| sp_249 + sp_10 ->{kon} sp_329
+| sp_2 + sp_249 ->{kon} sp_6
+| sp_248 ->{off_long} sp_329 + sp_205
+| sp_302 <->{migration}{migration} sp_248
+| sp_247 + sp_9 ->{kon} sp_328
+| sp_2 + sp_247 ->{kon} sp_5
+| sp_246 ->{off_long} sp_328 + sp_205
+| sp_300 <->{migration}{migration} sp_246
+| sp_245 + sp_8 ->{kon} sp_327
+| sp_1 + sp_245 ->{kon} sp_4
+| sp_244 ->{off_long} sp_327 + sp_190
+| sp_298 <->{migration}{migration} sp_244
+| sp_243 + sp_7 ->{kon} sp_326
+| sp_1 + sp_243 ->{kon} sp_3
+| sp_242 ->{off_long} sp_326 + sp_190
+| sp_296 <->{migration}{migration} sp_242
+| sp_240 ->{off_long} sp_326 + sp_177
+| sp_294 <->{migration}{migration} sp_240
+| sp_239 ->{off_long} sp_327 + sp_177
+| sp_293 <->{migration}{migration} sp_239
+| sp_237 ->{off_long} sp_326 + sp_176
+| sp_291 <->{migration}{migration} sp_237
+| sp_236 ->{off_long} sp_327 + sp_176
+| sp_290 <->{migration}{migration} sp_236
+| sp_234 ->{off_long} sp_326 + sp_175
+| sp_288 <->{migration}{migration} sp_234
+| sp_233 ->{off_long} sp_327 + sp_175
+| sp_287 <->{migration}{migration} sp_233
+| sp_231 ->{off_long} sp_326 + sp_174
+| sp_285 <->{migration}{migration} sp_231
+| sp_230 ->{off_long} sp_327 + sp_174
+| sp_284 <->{migration}{migration} sp_230
+| sp_228 ->{off_long} sp_326 + sp_173
+| sp_282 <->{migration}{migration} sp_228
+| sp_227 ->{off_long} sp_327 + sp_173
+| sp_281 <->{migration}{migration} sp_227
+| sp_225 ->{off_long} sp_326 + sp_172
+| sp_279 <->{migration}{migration} sp_225
+| sp_224 ->{off_long} sp_327 + sp_172
+| sp_278 <->{migration}{migration} sp_224
+| sp_222 ->{off_long} sp_326 + sp_171
+| sp_276 <->{migration}{migration} sp_222
+| sp_221 ->{off_long} sp_327 + sp_171
+| sp_275 <->{migration}{migration} sp_221
+| sp_219 ->{off_long} sp_326 + sp_170
+| sp_273 <->{migration}{migration} sp_219
+| sp_218 ->{off_long} sp_327 + sp_170
+| sp_272 <->{migration}{migration} sp_218
+| sp_216 ->{off_long} sp_326 + sp_169
+| sp_270 <->{migration}{migration} sp_216
+| sp_215 ->{off_long} sp_327 + sp_169
+| sp_269 <->{migration}{migration} sp_215
+| sp_213 ->{off_long} sp_326 + sp_168
+| sp_267 <->{migration}{migration} sp_213
+| sp_212 ->{off_long} sp_327 + sp_168
+| sp_266 <->{migration}{migration} sp_212
+| sp_211 ->{off_long} sp_328 + sp_167
+| sp_252 <->{migration}{migration} sp_211
+| sp_210 ->{off_long} sp_329 + sp_167
+| sp_251 <->{migration}{migration} sp_210
+| sp_249 + sp_304 <->{kon}{off_long} sp_207
+| sp_207 ->{migration} sp_6 + sp_147
+| sp_249 + sp_48 <->{kon}{off_long} sp_206
+| sp_206 ->{migration} sp_6 + sp_46
+| sp_205 ->{closure} sp_48
+| sp_247 + sp_304 <->{kon}{off_long} sp_204
+| sp_204 ->{migration} sp_5 + sp_147
+| sp_247 + sp_48 <->{kon}{off_long} sp_203
+| sp_203 ->{migration} sp_5 + sp_46
+| sp_245 + sp_305 <->{kcapture}{off_capture} sp_202
+| sp_245 + sp_306 <->{kon}{off_long} sp_201
+| sp_201 ->{migration} sp_4 + sp_146
+| sp_245 + sp_308 <->{kon}{off_long} sp_200
+| sp_200 ->{migration} sp_4 + sp_145
+| sp_245 + sp_310 <->{kon}{off_long} sp_199
+| sp_199 ->{migration} sp_4 + sp_144
+| sp_245 + sp_312 <->{kon}{off_long} sp_198
+| sp_198 ->{migration} sp_4 + sp_143
+| sp_245 + sp_314 <->{kon}{off_long} sp_197
+| sp_197 ->{migration} sp_4 + sp_142
+| sp_245 + sp_316 <->{kon}{off_long} sp_196
+| sp_196 ->{migration} sp_4 + sp_141
+| sp_245 + sp_318 <->{kon}{off_long} sp_195
+| sp_195 ->{migration} sp_4 + sp_140
+| sp_245 + sp_320 <->{kon}{off_long} sp_194
+| sp_194 ->{migration} sp_4 + sp_139
+| sp_245 + sp_322 <->{kon}{off_long} sp_193
+| sp_193 ->{migration} sp_4 + sp_138
+| sp_245 + sp_324 <->{kon}{off_long} sp_192
+| sp_192 ->{migration} sp_4 + sp_137
+| sp_245 + sp_47 <->{kon}{off_long} sp_191
+| sp_191 ->{migration} sp_4 + sp_45
+| sp_190 ->{closure} sp_47
+| sp_243 + sp_305 <->{kcapture}{off_capture} sp_189
+| sp_243 + sp_306 <->{kon}{off_long} sp_188
+| sp_188 ->{migration} sp_3 + sp_146
+| sp_243 + sp_308 <->{kon}{off_long} sp_187
+| sp_187 ->{migration} sp_3 + sp_145
+| sp_243 + sp_310 <->{kon}{off_long} sp_186
+| sp_186 ->{migration} sp_3 + sp_144
+| sp_243 + sp_312 <->{kon}{off_long} sp_185
+| sp_185 ->{migration} sp_3 + sp_143
+| sp_243 + sp_314 <->{kon}{off_long} sp_184
+| sp_184 ->{migration} sp_3 + sp_142
+| sp_243 + sp_316 <->{kon}{off_long} sp_183
+| sp_183 ->{migration} sp_3 + sp_141
+| sp_243 + sp_318 <->{kon}{off_long} sp_182
+| sp_182 ->{migration} sp_3 + sp_140
+| sp_243 + sp_320 <->{kon}{off_long} sp_181
+| sp_181 ->{migration} sp_3 + sp_139
+| sp_243 + sp_322 <->{kon}{off_long} sp_180
+| sp_180 ->{migration} sp_3 + sp_138
+| sp_243 + sp_324 <->{kon}{off_long} sp_179
+| sp_179 ->{migration} sp_3 + sp_137
+| sp_243 + sp_47 <->{kon}{off_long} sp_178
+| sp_178 ->{migration} sp_3 + sp_45
+| sp_177 ->{closure} sp_324
+| sp_176 ->{closure} sp_322
+| sp_175 ->{closure} sp_320
+| sp_174 ->{closure} sp_318
+| sp_173 ->{closure} sp_316
+| sp_172 ->{closure} sp_314
+| sp_171 ->{closure} sp_312
+| sp_170 ->{closure} sp_310
+| sp_169 ->{closure} sp_308
+| sp_168 ->{closure} sp_306
+| sp_167 ->{closure} sp_304
+| sp_243 + sp_208 <->{kon}{off_long} sp_166
+| sp_166 ->{migration} sp_3 + sp_136
+| sp_245 + sp_208 <->{kon}{off_long} sp_165
+| sp_165 ->{migration} sp_4 + sp_136
+| sp_247 + sp_208 <->{kon}{off_long} sp_164
+| sp_164 ->{migration} sp_5 + sp_135
+| sp_249 + sp_208 <->{kon}{off_long} sp_163
+| sp_163 ->{migration} sp_6 + sp_135
+| sp_326 + sp_208 <->{kon}{off_long} sp_162
+| sp_327 + sp_208 <->{kon}{off_long} sp_161
+| sp_328 + sp_208 <->{kon}{off_long} sp_160
+| sp_329 + sp_208 <->{kon}{off_long} sp_159
+| sp_15 + sp_208 <->{kon}{off_long} sp_158
+| sp_18 + sp_208 <->{kon}{off_long} sp_157
+| sp_21 + sp_208 <->{kon}{off_long} sp_156
+| sp_24 + sp_208 <->{kon}{off_long} sp_155
+| sp_27 + sp_208 <->{kon}{off_long} sp_154
+| sp_30 + sp_208 <->{kon}{off_long} sp_153
+| sp_33 + sp_208 <->{kon}{off_long} sp_152
+| sp_36 + sp_208 <->{kon}{off_long} sp_151
+| sp_39 + sp_208 <->{kon}{off_long} sp_150
+| sp_42 + sp_208 <->{kon}{off_long} sp_149
+| sp_45 + sp_208 <->{kon}{off_long} sp_148
+| sp_148 ->{migration} sp_136 + sp_47
+| sp_2 + sp_147 ->{kon} sp_304
+| sp_147 + sp_305 ->{kon} sp_0
+| sp_1 + sp_146 ->{kon} sp_306
+| sp_1 + sp_145 ->{kon} sp_308
+| sp_1 + sp_144 ->{kon} sp_310
+| sp_1 + sp_143 ->{kon} sp_312
+| sp_1 + sp_142 ->{kon} sp_314
+| sp_1 + sp_141 ->{kon} sp_316
+| sp_1 + sp_140 ->{kon} sp_318
+| sp_1 + sp_139 ->{kon} sp_320
+| sp_1 + sp_138 ->{kon} sp_322
+| sp_1 + sp_137 ->{kon} sp_324
+| sp_1 + sp_136 ->{kon} sp_208
+| sp_2 + sp_135 ->{kon} sp_208
+| sp_134 ->{off_long} sp_326 + sp_69
+| sp_162 <->{migration}{migration} sp_134
+| sp_133 ->{off_long} sp_327 + sp_69
+| sp_161 <->{migration}{migration} sp_133
+| sp_132 ->{off_long} sp_328 + sp_68
+| sp_160 <->{migration}{migration} sp_132
+| sp_131 ->{off_long} sp_329 + sp_68
+| sp_159 <->{migration}{migration} sp_131
+| sp_130 ->{off_long} sp_15 + sp_69
+| sp_158 <->{migration}{migration} sp_130
+| sp_129 ->{off_long} sp_18 + sp_69
+| sp_157 <->{migration}{migration} sp_129
+| sp_128 ->{off_long} sp_21 + sp_69
+| sp_156 <->{migration}{migration} sp_128
+| sp_127 ->{off_long} sp_24 + sp_69
+| sp_155 <->{migration}{migration} sp_127
+| sp_126 ->{off_long} sp_27 + sp_69
+| sp_154 <->{migration}{migration} sp_126
+| sp_125 ->{off_long} sp_30 + sp_69
+| sp_153 <->{migration}{migration} sp_125
+| sp_124 ->{off_long} sp_33 + sp_69
+| sp_152 <->{migration}{migration} sp_124
+| sp_123 ->{off_long} sp_36 + sp_69
+| sp_151 <->{migration}{migration} sp_123
+| sp_122 ->{off_long} sp_39 + sp_69
+| sp_150 <->{migration}{migration} sp_122
+| sp_121 ->{off_long} sp_42 + sp_69
+| sp_149 <->{migration}{migration} sp_121
+| sp_1 + sp_147 <->{kcapture}{off_capture} sp_120
+| sp_120 ->{migration} sp_209 + sp_135
+| sp_146 + sp_208 <->{kon}{off_long} sp_119
+| sp_119 ->{migration} sp_136 + sp_306
+| sp_146 + sp_305 <->{kcapture}{off_capture} sp_118
+| sp_145 + sp_208 <->{kon}{off_long} sp_117
+| sp_117 ->{migration} sp_136 + sp_308
+| sp_145 + sp_305 <->{kcapture}{off_capture} sp_116
+| sp_144 + sp_208 <->{kon}{off_long} sp_115
+| sp_115 ->{migration} sp_136 + sp_310
+| sp_144 + sp_305 <->{kcapture}{off_capture} sp_114
+| sp_143 + sp_208 <->{kon}{off_long} sp_113
+| sp_113 ->{migration} sp_136 + sp_312
+| sp_143 + sp_305 <->{kcapture}{off_capture} sp_112
+| sp_142 + sp_208 <->{kon}{off_long} sp_111
+| sp_111 ->{migration} sp_136 + sp_314
+| sp_142 + sp_305 <->{kcapture}{off_capture} sp_110
+| sp_141 + sp_208 <->{kon}{off_long} sp_109
+| sp_109 ->{migration} sp_136 + sp_316
+| sp_141 + sp_305 <->{kcapture}{off_capture} sp_108
+| sp_140 + sp_208 <->{kon}{off_long} sp_107
+| sp_107 ->{migration} sp_136 + sp_318
+| sp_140 + sp_305 <->{kcapture}{off_capture} sp_106
+| sp_139 + sp_208 <->{kon}{off_long} sp_105
+| sp_105 ->{migration} sp_136 + sp_320
+| sp_139 + sp_305 <->{kcapture}{off_capture} sp_104
+| sp_138 + sp_208 <->{kon}{off_long} sp_103
+| sp_103 ->{migration} sp_136 + sp_322
+| sp_138 + sp_305 <->{kcapture}{off_capture} sp_102
+| sp_137 + sp_208 <->{kon}{off_long} sp_101
+| sp_101 ->{migration} sp_136 + sp_324
+| sp_137 + sp_305 <->{kcapture}{off_capture} sp_100
+| sp_247 + sp_136 <->{kon}{off_long} sp_99
+| sp_99 ->{migration} sp_5 + sp_67
+| sp_249 + sp_136 <->{kon}{off_long} sp_98
+| sp_98 ->{migration} sp_6 + sp_67
+| sp_305 + sp_136 <->{kcapture}{off_capture} sp_97
+| sp_328 + sp_136 <->{kon}{off_long} sp_96
+| sp_329 + sp_136 <->{kon}{off_long} sp_95
+| sp_135 + sp_137 <->{kon}{off_long} sp_94
+| sp_94 ->{migration} sp_67 + sp_324
+| sp_135 + sp_138 <->{kon}{off_long} sp_93
+| sp_93 ->{migration} sp_67 + sp_322
+| sp_135 + sp_139 <->{kon}{off_long} sp_92
+| sp_92 ->{migration} sp_67 + sp_320
+| sp_135 + sp_140 <->{kon}{off_long} sp_91
+| sp_91 ->{migration} sp_67 + sp_318
+| sp_135 + sp_141 <->{kon}{off_long} sp_90
+| sp_90 ->{migration} sp_67 + sp_316
+| sp_135 + sp_142 <->{kon}{off_long} sp_89
+| sp_89 ->{migration} sp_67 + sp_314
+| sp_135 + sp_143 <->{kon}{off_long} sp_88
+| sp_88 ->{migration} sp_67 + sp_312
+| sp_135 + sp_144 <->{kon}{off_long} sp_87
+| sp_87 ->{migration} sp_67 + sp_310
+| sp_135 + sp_145 <->{kon}{off_long} sp_86
+| sp_86 ->{migration} sp_67 + sp_308
+| sp_135 + sp_146 <->{kon}{off_long} sp_85
+| sp_85 ->{migration} sp_67 + sp_306
+| sp_243 + sp_135 <->{kon}{off_long} sp_84
+| sp_84 ->{migration} sp_3 + sp_67
+| sp_245 + sp_135 <->{kon}{off_long} sp_83
+| sp_83 ->{migration} sp_4 + sp_67
+| sp_326 + sp_135 <->{kon}{off_long} sp_82
+| sp_327 + sp_135 <->{kon}{off_long} sp_81
+| sp_135 + sp_15 <->{kon}{off_long} sp_80
+| sp_135 + sp_18 <->{kon}{off_long} sp_79
+| sp_135 + sp_21 <->{kon}{off_long} sp_78
+| sp_135 + sp_24 <->{kon}{off_long} sp_77
+| sp_135 + sp_27 <->{kon}{off_long} sp_76
+| sp_135 + sp_30 <->{kon}{off_long} sp_75
+| sp_135 + sp_33 <->{kon}{off_long} sp_74
+| sp_135 + sp_36 <->{kon}{off_long} sp_73
+| sp_135 + sp_39 <->{kon}{off_long} sp_72
+| sp_135 + sp_42 <->{kon}{off_long} sp_71
+| sp_135 + sp_45 <->{kon}{off_long} sp_70
+| sp_70 ->{migration} sp_67 + sp_47
+| sp_69 ->{closure} sp_208
+| sp_68 ->{closure} sp_208
+| sp_2 + sp_67 ->{kon} sp_136
+| sp_1 + sp_67 ->{kon} sp_135
+| sp_67 + sp_305 ->{kon} sp_51
+| sp_97 <->{migration}{migration} sp_66
+| sp_65 ->{off_long} sp_328 + sp_50
+| sp_96 <->{migration}{migration} sp_65
+| sp_64 ->{off_long} sp_329 + sp_50
+| sp_95 <->{migration}{migration} sp_64
+| sp_63 ->{off_long} sp_326 + sp_49
+| sp_82 <->{migration}{migration} sp_63
+| sp_62 ->{off_long} sp_327 + sp_49
+| sp_81 <->{migration}{migration} sp_62
+| sp_61 ->{off_long} sp_49 + sp_15
+| sp_80 <->{migration}{migration} sp_61
+| sp_60 ->{off_long} sp_49 + sp_18
+| sp_79 <->{migration}{migration} sp_60
+| sp_59 ->{off_long} sp_49 + sp_21
+| sp_78 <->{migration}{migration} sp_59
+| sp_58 ->{off_long} sp_49 + sp_24
+| sp_77 <->{migration}{migration} sp_58
+| sp_57 ->{off_long} sp_49 + sp_27
+| sp_76 <->{migration}{migration} sp_57
+| sp_56 ->{off_long} sp_49 + sp_30
+| sp_75 <->{migration}{migration} sp_56
+| sp_55 ->{off_long} sp_49 + sp_33
+| sp_74 <->{migration}{migration} sp_55
+| sp_54 ->{off_long} sp_49 + sp_36
+| sp_73 <->{migration}{migration} sp_54
+| sp_53 ->{off_long} sp_49 + sp_39
+| sp_72 <->{migration}{migration} sp_53
+| sp_52 ->{off_long} sp_49 + sp_42
+| sp_71 <->{migration}{migration} sp_52
+| sp_66 <->{off_long}{kon} sp_2 + sp_51
+| sp_50 ->{closure} sp_136
+| sp_49 ->{closure} sp_135
+

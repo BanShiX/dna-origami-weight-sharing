@@ -1,0 +1,17 @@
+{
+  "species": 364,
+  "directed_reactions": 680,
+  "anchored_species": 160,
+  "free_species": 204,
+  "max_write_error_nM": 0.005281507133016561,
+  "max_final_error_nM": 0.005281449532818172,
+  "max_held_drift_nM": 5.7600198388740864e-08,
+  "max_premature_nM": 0.0,
+  "min_reload_fraction": 0.9999999999962949,
+  "round1_final_nM": 7.998967369559264,
+  "round10_final_nM": 7.998968127110175,
+  "round1_Hpos_reload_nM": 9.438921132337494,
+  "round1_Hneg_reload_nM": 1.9577435432472896,
+  "worst_anchor_conservation_err_nM": 6.66844357510854e-12,
+  "worst_bdf_vs_lsoda_err_nM": 2.1456615824366754e-10
+}
