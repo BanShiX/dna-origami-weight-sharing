@@ -309,7 +309,11 @@ def run_ten_rounds(
     for rnd, bits in enumerate(PATTERNS, start=1):
         begin_snap = len(snapshots)
         before_writ = state[writ_ids].copy()
-        theoretical = max(0.0, 5*int(bits[0]) + 5*int(bits[1]) - int(bits[2]) - int(bits[3]))
+        theoretical = max(
+            0.0,
+            float(LOADS[0])*int(bits[0]) + float(LOADS[1])*int(bits[1])
+            - float(LOADS[2])*int(bits[2]) - float(LOADS[3])*int(bits[3]),
+        )
 
         # 1. Compute
         state_c = state.copy()

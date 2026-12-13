@@ -82,6 +82,7 @@ def run_single_case(kwargs):
     end_writes = []
     min_reload = 1.0
     max_held_drift = 0.0
+    max_loss_adj_drift = 0.0
     max_premature = 0.0
 
     for rnd, bits in enumerate(PATTERNS, start=1):
@@ -117,12 +118,21 @@ def run_single_case(kwargs):
 
         exp_loads = LOADS * (origami_retention ** (2 * rnd))
         min_reload = min(min_reload, float(np.min(st[load_ids] / exp_loads)))
-        if origami_retention == 1.0:
-            for p in range(rnd):
-                max_held_drift = max(max_held_drift, abs(float(st[writ_ids[p]]) - end_writes[p]))
+        ret_now = origami_retention ** (2 * rnd)
+        for p_idx in range(rnd):
+            expected_raw = end_writes[p_idx] * (origami_retention ** (2 * (rnd - p_idx)))
+            loss_adj = abs(float(st[writ_ids[p_idx]]) - expected_raw)
+            max_loss_adj_drift = max(max_loss_adj_drift, loss_adj)
+            norm_now = float(st[writ_ids[p_idx]]) / ret_now
+            norm_write = end_writes[p_idx] / (origami_retention ** (2 * p_idx))
+            max_held_drift = max(max_held_drift, abs(norm_now - norm_write))
         state = st
 
-    theos = [max(0.0, 5*int(b[0]) + 5*int(b[1]) - int(b[2]) - int(b[3])) for b in PATTERNS]
+    theos = [
+        max(0.0, float(LOADS[0])*int(b[0]) + float(LOADS[1])*int(b[1])
+            - float(LOADS[2])*int(b[2]) - float(LOADS[3])*int(b[3]))
+        for b in PATTERNS
+    ]
     finals = [float(state[w]) for w in writ_ids]
     zero_bgs = [finals[i] for i, th in enumerate(theos) if th == 0.0]
     raw_errs = [abs(f - th) for f, th in zip(finals, theos)]
@@ -139,6 +149,7 @@ def run_single_case(kwargs):
         norm_max_error_nM=max(norm_errs),
         max_zero_bg_nM=max(zero_bgs),
         max_held_drift_nM=max_held_drift,
+        loss_adjusted_drift_nM=max_loss_adj_drift,
         max_premature_nM=max_premature,
         min_reload_fraction=min_reload,
         round1_final_nM=finals[0],
@@ -264,6 +275,8 @@ def main():
                "norm_round8_nM": r["norm_round8_nM"],
                "norm_round10_nM": r["norm_round10_nM"],
                "norm_max_abs_error_nM": r["norm_max_error_nM"],
+               "max_held_drift_nM": r["max_held_drift_nM"],
+               "loss_adjusted_drift_nM": r["loss_adjusted_drift_nM"],
                "min_reload_pct": r["min_reload_fraction"] * 100.0}
         expB.append(row)
         for idx in range(10):

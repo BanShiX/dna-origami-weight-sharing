@@ -76,6 +76,7 @@ def main():
             "raw_max_abs_error_nM": r["max_final_error_nM"],
             "norm_max_abs_error_nM": r["norm_max_error_nM"],
             "max_held_drift_nM": r["max_held_drift_nM"],
+            "loss_adjusted_drift_nM": r["loss_adjusted_drift_nM"],
             "max_zero_bg_nM": r["max_zero_bg_nM"],
             "min_reload_pct": r["min_reload_fraction"] * 100.0,
             "raw_R1_nM": r["round1_final_nM"],
