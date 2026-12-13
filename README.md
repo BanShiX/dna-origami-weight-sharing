@@ -18,8 +18,8 @@ This repository provides the official Visual DSD domain-level model, its compile
 │   ├── closure_10_planA_1based.dna    # Official Visual DSD model (1-based domain & address notation)
 │   └── web_10addr_1based.crn          # Compiled CRN exported from Visual DSD Web (364 species, 427 records, 680 directed reactions)
 ├── scripts/
-│   ├── run_planA_10rounds.py          # Main 10-round staged ODE simulation (BDF + LSODA cross-check) -> Table 1, Figs. 2a, 3c, 4b–c
-│   ├── run_planA_sensitivity.py       # 46-case robustness, kinetic perturbation, leakage & timing suite (Exp A–D) -> Fig. 5
+│   ├── run_planA_10rounds.py          # Main 10-round staged ODE simulation (BDF + LSODA cross-check) -> Table 1, Figs. 3c, 4b–c
+│   ├── run_planA_sensitivity.py       # 46-case robustness, kinetic perturbation, leakage, timing & Fig. 2a release suite (Exp A–D) -> Figs. 2a, 5
 │   ├── run_planA_peg_literature.py    # 14-case literature-grounded PEG & coupled origami-loss suite (Exp E) -> Table 2, Fig. 5a–b
 │   └── generate_figures.py            # Generates publication-quality vector plots (PDF/SVG/PNG)
 ├── results/
@@ -41,7 +41,7 @@ Requires Python 3.9+ and standard scientific Python packages:
 pip install -r requirements.txt
 ```
 
-### 2. Run Main 10-Round Simulation (Table 1 & Figures 2a, 3c, 4b–c)
+### 2. Run Main 10-Round Simulation (Table 1 & Figures 3c, 4b–c)
 
 ```bash
 python scripts/run_planA_10rounds.py
@@ -56,7 +56,7 @@ python scripts/run_planA_sensitivity.py
 python scripts/run_planA_peg_literature.py
 ```
 
-Outputs are written to `results/results_sensitivity/` (`expA_peg_carryover.csv`, `expB_origami_loss.csv`, `expC1_kinetic_rates.csv`, `expC2_incomplete_reset.csv`, `expC3_basal_leakage.csv`, `expD_acceleration.csv`, and `expE_literature_peg.csv`).
+Outputs are written to `results/results_sensitivity/` (`expA_residual_and_H_protection.csv`, `expB_origami_loss.csv`, `expB_origami_loss_by_address.csv`, `expC1_kinetic_rates.csv`, `expC2_incomplete_reset.csv`, `expC3_basal_leakage.csv`, `expD1_timing_and_speedup.csv`, `expD2_fig2a_release_kinetics.csv`, and `expE_literature_peg.csv`).
 
 ### 4. Regenerate Vector Data Plots
 
