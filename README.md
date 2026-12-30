@@ -1,100 +1,102 @@
 # DNA Origami-Based Surface-Confined Computing for Information Storage and Weight Sharing
 
-Reproducibility repository for the BIC-TA 2026 conference paper:
-
-> **DNA Origami-Based Surface-Confined Computing for Information Storage and Weight Sharing**  
-> Kang Wang, Zhixiang Yin, Shuaiqi Liu, Genglin Chen, and Zhen Tang*  
-> School of Mathematics, Physics and Statistics, Shanghai University of Engineering Science, Shanghai 201620, China
-
-This repository provides the official Visual DSD domain-level model, its compiled chemical reaction network (CRN), and standalone Python scripts implementing multi-round reagent addition, 40-stage ODE integration, PEG purification concentration updates, all 60 sensitivity/timing/literature-PEG benchmark simulations, and vector figure generation.
-
----
+This repository contains the Visual DSD models, the compiled chemical reaction network (CRN), the Python simulation scripts, and all simulation outputs that reproduce the numerical results, Table 1, and Figures 2-5 of the manuscript.
 
 ## Repository Structure
 
 ```text
-.
 ├── model/
-│   ├── closure_10_planA_1based.dna    # Official Visual DSD model (1-based domain & address notation)
-│   └── web_10addr_1based.crn          # Compiled CRN exported from Visual DSD Web (364 species, 427 records, 680 directed reactions)
+│   ├── single_rounds/                 # 10 paired single-round Visual DSD files (runnable in Visual DSD Web)
+│   │   ├── round01_1111_compute_write.dsd / round01_1111_reset.dsd
+│   │   ├── ...
+│   │   └── round10_1111_compute_write.dsd / round10_1111_reset.dsd
+│   ├── ten_rounds_model.dsd           # Full 10-address Visual DSD source model used to compile the CRN
+│   └── ten_rounds_model.crn           # Compiled CRN (364 species, 427 reaction records, 680 directed reactions)
 ├── scripts/
-│   ├── run_planA_10rounds.py          # Main 10-round staged ODE simulation (BDF + LSODA cross-check) -> Table 1, Figs. 3c, 4b–c
-│   ├── run_planA_sensitivity.py       # 46-case robustness, kinetic perturbation, leakage, timing & Fig. 2a release suite (Exp A–D) -> Figs. 2a, 5
-│   ├── run_planA_peg_literature.py    # 14-case literature-grounded PEG & coupled origami-loss suite (Exp E) -> Table 2, Fig. 5a–b
-│   └── generate_figures.py            # Generates publication-quality vector plots (PDF/SVG/PNG)
+│   ├── run_planA_10rounds.py          # Ten-round multi-stage ODE simulation with inter-round PEG washes
+│   ├── run_planA_sensitivity.py       # Exp A, B, C1, C2, C3, D1 and Fig. 2(a) release kinetics (Exp D2)
+│   ├── run_planA_peg_literature.py    # Exp E: literature-grounded PEG purification scenarios
+│   └── generate_figures.py            # Vector data panels for Figs. 2(a), 3(c), 4(b), 4(c) and Fig. 5
 ├── results/
-│   ├── results_10rounds/              # Pre-computed nominal 10-round trajectories, Table 1 CSV & summary.json
-│   └── results_sensitivity/           # Pre-computed 60-case sensitivity & literature PEG CSVs
+│   ├── results_10rounds/              # Nominal ten-round simulation outputs
+│   │   ├── final_table1.csv           # Table 1
+│   │   ├── summary.json               # Overall statistics and solver/conservation checks
+│   │   ├── round_audit.csv            # Per-address per-round audit
+│   │   ├── fig3c_round1_reset.csv     # Fig. 3(c)
+│   │   ├── fig4b_ten_rounds.csv       # Fig. 4(b)
+│   │   └── timing_analysis.csv        # Writing/reloading completion times
+│   └── results_sensitivity/
+│       ├── expA_residual_and_H_protection.csv   # Fig. 5(a) and residual tolerance
+│       ├── expB_origami_loss.csv                # Cumulative origami loss
+│       ├── expB_origami_loss_by_address.csv     # Per-address values for Exp B
+│       ├── expC1_kinetic_rates.csv              # Kinetic-rate variations
+│       ├── expC2_incomplete_reset.csv           # Resetting time and reagent-concentration variations
+│       ├── expC3_basal_leakage.csv              # Accumulated basal leakage
+│       ├── expD1_timing_and_speedup.csv         # Fig. 5(b) and accelerated protocols
+│       ├── expD2_fig2a_release_kinetics.csv     # Fig. 2(a) release curves (1-10 nM)
+│       └── expE_literature_peg.csv              # Literature-grounded PEG residual scenarios
 ├── requirements.txt
 └── LICENSE
 ```
 
----
-
-## Quick Start (Full Reproduction)
-
-### 1. Install Dependencies
-
-Requires Python 3.9+ and standard scientific Python packages:
+## Requirements
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Run Main 10-Round Simulation (Table 1 & Figures 3c, 4b–c)
+The simulations use `numpy`, `scipy`, and `matplotlib` (Python 3.10 was used to generate the released results).
+
+## Reproducing the Results
+
+Run the following commands from the repository root:
 
 ```bash
 python scripts/run_planA_10rounds.py
-```
-
-This script directly parses `model/web_10addr_1based.crn`, verifies the exact stoichiometric partition into **160 origami-anchored species** and **204 free species**, integrates all 40 kinetic stages (10 rounds × {compute, write, clear, reload} + 20 PEG washes) using SciPy `BDF` with an analytical Jacobian, cross-checks against `LSODA`, and writes outputs to `results/results_10rounds/`.
-
-### 3. Run Sensitivity, Timing, and Literature PEG Suites (60 Full 10-Round Runs)
-
-```bash
 python scripts/run_planA_sensitivity.py
 python scripts/run_planA_peg_literature.py
-```
-
-Outputs are written to `results/results_sensitivity/` (`expA_residual_and_H_protection.csv`, `expB_origami_loss.csv`, `expB_origami_loss_by_address.csv`, `expC1_kinetic_rates.csv`, `expC2_incomplete_reset.csv`, `expC3_basal_leakage.csv`, `expD1_timing_and_speedup.csv`, `expD2_fig2a_release_kinetics.csv`, and `expE_literature_peg.csv`).
-
-### 4. Regenerate Vector Data Plots
-
-```bash
 python scripts/generate_figures.py
 ```
 
-Generates vector PDF/SVG and high-DPI PNG data panels in `figures_vector/`.
+- `run_planA_10rounds.py` regenerates `results/results_10rounds/`.
+- `run_planA_sensitivity.py` regenerates `results/results_sensitivity/expA-D2` (including `expA`, `expB`, `expC1`, `expC2`, `expC3`, `expD1`, `expD2`).
+- `run_planA_peg_literature.py` regenerates `results/results_sensitivity/expE_literature_peg.csv`.
+- `generate_figures.py` writes the data panels as PDF/SVG/PNG files into `figures_vector/`. The final composed vector figures are provided with the manuscript.
 
----
+### Mapping between the manuscript and the repository
 
-## Model Overview and Paper-to-Code Mapping
+| Manuscript item | Source file(s) |
+|---|---|
+| Table 1; Fig. 4(b); Fig. 4(c) | `results_10rounds/final_table1.csv`, `fig4b_ten_rounds.csv` |
+| Solver check (BDF vs LSODA); anchored-strand conservation; maximum error and drift | `results_10rounds/summary.json` |
+| Fig. 3(c) single-round resetting analysis | `results_10rounds/fig3c_round1_reset.csv` |
+| Fig. 2(a) release kinetics (1-10 nM) | `results_sensitivity/expD2_fig2a_release_kinetics.csv` |
+| Fig. 5(a) residual tolerance and protected vs bare reloading | `results_sensitivity/expA_residual_and_H_protection.csv` |
+| Fig. 5(b) reaction-time accuracy trade-off | `results_sensitivity/expD1_timing_and_speedup.csv` |
+| Section 3.1 kinetic-rate sensitivity | `results_sensitivity/expC1_kinetic_rates.csv` |
+| Section 3.3 resetting time and reagent-concentration tolerance | `results_sensitivity/expC2_incomplete_reset.csv` |
+| Section 3.3 cumulative origami loss | `results_sensitivity/expB_origami_loss.csv`, `expB_origami_loss_by_address.csv` |
+| Section 2.2 and 3.3 literature-grounded PEG residual scenarios | `results_sensitivity/expE_literature_peg.csv` |
 
-The model is a **well-mixed, domain-level ODE reaction network** compiled in Visual DSD (`model/closure_10_planA_1based.dna` → `model/web_10addr_1based.crn`). Origami attachment is represented via inert anchor tags (`g1`–`g4` for weight substrates $G_1$–$G_4$ and `mem1`–`mem10` for surface reporters $M_1$–$M_{10}$). During each PEG wash, anchored species concentrations are multiplied by the origami retention factor $p$ (nominal $1.0$), while free solution species are multiplied by the carry-over residual fraction $f_c$ (nominal $10^{-5}$).
+## Data Provenance
 
-| Paper Notation | Visual DSD Identifier | Role |
-|---|---|---|
-| $G_1$–$G_4$ anchors | `g1`–`g4` | Anchored weight-probe substrate tags |
-| $M_1$–$M_{10}$ anchors | `mem1`–`mem10` | Anchored addressable reporter tags |
-| $t_1$–$t_4$ | `t1^`–`t4^` | Input binding toeholds on $G_1$–$G_4$ |
-| $v_1$–$v_4$ | `v1^`–`v4^` | Input removal toeholds on $X_{11}$–$X_{22}$ |
-| $b$ | `b` | Shared branch-migration domain |
-| $p$ (positive signal block) | `s^ e^ r^` | Positive output signal block on $Y^+$ |
-| $q$ (reloading toeholds) | `qp^`, `qn^` | Direct protected reloading toeholds for $L^+ = Y^+ \cdot H^+$ and $L^- = Y^- \cdot H^-$ |
-| $a_1$–$a_{10}$ | `ad1^`–`ad10^` | Address-specific reporter toeholds |
+All values reported in the manuscript are outputs of deterministic ODE simulations; no experimental data are included. Running the scripts above regenerates every CSV used in the text, Table 1, and the numerical panels of Figs. 2-5.
 
----
+## Model Notes
 
-## Verified Key Results
+- The CRN is a well-mixed, domain-level ODE model. It contains 364 species (160 origami-anchored and 204 free), 427 reaction records, and 680 directed reactions.
+- Spatial `Tile`, `tether`, and `location` mechanisms of Visual DSD are not used, and no proximity-induced rate acceleration is assumed.
+- Anchored strands are modeled as separate species referenced to the reaction volume. At an origami concentration of 1 nM, the initial weight-probe concentrations (5, 5, 1, and 1 nM) correspond to 5, 5, 1, and 1 probe copies per origami (12 sites), and the 20 nM dark-state reporter probes per address correspond to 20 copies per address (200 sites across ten addresses).
+- Each PEG purification is represented by an instantaneous operator: anchored species are scaled by the retention factor and free species by the residual fraction.
 
-- **Nominal 10-round baseline** (`p = 1.0`, `f_c = 10^-5`, 53.3 h total simulated reaction time):
-  - Minimum weight-probe recovery across 10 resets: **>99.9999999%** (`99.9999999996%`)
-  - Maximum absolute final error: **0.005281 nM** (Address 8: `9.994719` vs `10.0 nM`)
-  - Maximum held-address drift: **5.76 × 10^-8 nM**
-  - Round 1 vs. Round 10 consistency (`1111`): `7.998967 nM` vs. `7.998968 nM`
-  - Solver verification (`BDF` vs. `LSODA`): max difference `2.15 × 10^-10 nM`; anchor conservation error `< 7 × 10^-12 nM`
-- **Literature-grounded PEG benchmarks** (Table 2):
-  - 2-cycle carry-over (`f_c = 0.6%`, full origami retention `p = 100%`): Protected $L = Y\cdot H$ passes (`0.0614 nM` error, `0.00180 nM` drift); bare $Y^{\pm}$ fails (`0.3244 nM` error, `0.2997 nM` drift).
-  - Coupled 2-cycle carry-over + 97% per-cycle retention (`p_step = 0.97^2 = 94.09%`, `p^20 = 29.57%`): raw error `7.085 nM`, known-retention-normalized error `0.1432 nM` (>0.1 nM tolerance).
-- **Accelerated schedule** (Fig. 5d):
-  - `Compact 20.0 h` (3,600 / 2,400 / 600 / 600 s per round) reduces simulated reaction time by **62.5%** while staying within all tolerances (`0.0576 nM` max error, `6.23 × 10^-7 nM` drift, `100.0000%` recovery).
+## Running Single Rounds in Visual DSD Web
+
+Open [Classic Visual DSD](https://classic.dsd.azurewebsites.net/) and paste any file from `model/single_rounds/`:
+- `roundXX_<bits>_compute_write.dsd` runs weighted release, subtraction (ReLU), and writing to Address `XX`.
+- `roundXX_<bits>_reset.dsd` runs weight clearing (`R1`-`R4`) and protected reloading (`L+`, `L-`) after Round `XX`'s first PEG wash.
+
+The full ten-round source model is `model/ten_rounds_model.dsd`; the compiled network used by the Python scripts is `model/ten_rounds_model.crn`.
+
+## License
+
+MIT License. See `LICENSE`.
