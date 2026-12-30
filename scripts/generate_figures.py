@@ -90,9 +90,7 @@ def save_all(fig, stem):
 
 
 def plot_fig2a_right():
-    """Fig. 2(a) right panel: native 1:1 AI scale (2.80 x 3.05 in -> placed ~200x218 pt in 590 pt artboard).
-    At LNCS full width (122 mm = 345.8 pt, scale 0.586x), all fonts >= 10.5 pt print at >= 6.15 pt!
-    Odd/even 1-10 curve labels staggered cleanly in two aligned columns for zero overlap."""
+    """Fig. 2(a) right panel: clean 1-10 nM release curves with '1', '10', and a smooth vertical gradient arrow."""
     rows = read_csv_dict(RSENS / "expD2_fig2a_release_kinetics.csv")
     t = np.array([float(r["time_s"]) for r in rows])
 
@@ -105,31 +103,55 @@ def plot_fig2a_right():
     for c in range(1, 11):
         yp = np.array([float(r[f"Ypos_{c}nM"]) for r in rows])
         yn = np.array([float(r[f"Yneg_{c}nM"]) for r in rows])
-        ax1.plot(t, yp, color=pos_colors[c - 1], lw=1.25)
-        ax2.plot(t, yn, color=neg_colors[c - 1], lw=1.25)
-        # Stagger odd (left col x=612) and even (right col x=686) with crisp connector stub for even
-        if c % 2 == 1:
-            ax1.text(614, yp[-1], f"{c}", va="center", ha="left", fontsize=11.0,
-                     color=pos_colors[c - 1], fontweight="bold")
-            ax2.text(614, yn[-1], f"{c}", va="center", ha="left", fontsize=11.0,
-                     color=neg_colors[c - 1], fontweight="bold")
-        else:
-            ax1.plot([602, 678], [yp[-1], yp[-1]], color=pos_colors[c - 1], lw=0.45, alpha=0.45)
-            ax2.plot([602, 678], [yn[-1], yn[-1]], color=neg_colors[c - 1], lw=0.45, alpha=0.45)
-            ax1.text(684, yp[-1], f"{c}", va="center", ha="left", fontsize=11.0,
-                     color=pos_colors[c - 1], fontweight="bold")
-            ax2.text(684, yn[-1], f"{c}", va="center", ha="left", fontsize=11.0,
-                     color=neg_colors[c - 1], fontweight="bold")
+        ax1.plot(t, yp, color=pos_colors[c - 1], lw=1.3)
+        ax2.plot(t, yn, color=neg_colors[c - 1], lw=1.3)
 
-    for ax, title in [(ax1, r"$\mathbf{Y^+}$ output (nM)"), (ax2, r"$\mathbf{Y^-}$ output (nM)")]:
-        ax.set_title(title, fontsize=12.2, fontweight="bold", loc="left", pad=4, color=COL_TEXT)
-        ax.set_xlim(0, 765)
+    # Label only '1' and '10', and draw a smooth vertical vector gradient arrow from 1 to 10
+    from matplotlib.patches import Polygon
+    arrow_x = 648.0
+    for ax, cmap, cols, y_bot, y_top in [
+        (ax1, CMAP_YPOS, pos_colors, float(rows[-1]["Ypos_1nM"]), float(rows[-1]["Ypos_10nM"])),
+        (ax2, CMAP_YNEG, neg_colors, float(rows[-1]["Yneg_1nM"]), float(rows[-1]["Yneg_10nM"])),
+    ]:
+        ax.text(arrow_x, y_bot, "1", va="center", ha="center", fontsize=11.2,
+                color=cols[0], fontweight="bold")
+        ax.text(arrow_x, y_top, "10", va="center", ha="center", fontsize=11.2,
+                color=cols[-1], fontweight="bold")
+        # Smooth vector gradient shaft between '1' and '10'
+        y_start = y_bot + 1.05
+        y_head_base = y_top - 1.85
+        y_head_tip = y_top - 0.95
+        n_seg = 48
+        ys = np.linspace(y_start, y_head_base, n_seg + 1)
+        half_w = 5.5
+        for k in range(n_seg):
+            frac = (k + 0.5) / n_seg
+            rect = Polygon(
+                [(arrow_x - half_w, ys[k]), (arrow_x + half_w, ys[k]),
+                 (arrow_x + half_w, ys[k + 1] + 0.04), (arrow_x - half_w, ys[k + 1] + 0.04)],
+                closed=True, facecolor=cmap(frac), edgecolor="none", zorder=3
+            )
+            ax.add_patch(rect)
+        # Arrowhead pointing up toward '10'
+        head = Polygon(
+            [(arrow_x - 14.5, y_head_base), (arrow_x + 14.5, y_head_base), (arrow_x, y_head_tip)],
+            closed=True, facecolor=cols[-1], edgecolor="none", zorder=4
+        )
+        ax.add_patch(head)
+
+    for ax, sym in [(ax1, "+"), (ax2, "\u2212")]:
+        ax.text(0.0, 1.03, "Y", transform=ax.transAxes, ha="left", va="bottom",
+                fontsize=12.2, fontweight="bold", color=COL_TEXT)
+        ax.text(0.052, 1.085, sym, transform=ax.transAxes, ha="left", va="bottom",
+                fontsize=8.6, fontweight="bold", color=COL_TEXT)
+        ax.text(0.105, 1.03, "output (nM)", transform=ax.transAxes, ha="left", va="bottom",
+                fontsize=12.2, fontweight="bold", color=COL_TEXT)
+        ax.set_xlim(0, 700)
         ax.set_ylim(0, 10.8)
         ax.set_yticks([0, 5, 10])
         ax.set_xticks([0, 300, 600])
         ax.tick_params(labelsize=11.2, colors=COL_TEXT)
         ax.grid(False)
-        ax.text(680, 10.65, "Init. (nM)", va="bottom", ha="center", fontsize=11.0, color=COL_TEXT)
 
     ax2.set_xlabel("Time (s)", fontsize=11.8, fontweight="bold", color=COL_TEXT)
     save_all(fig, "fig2a_right_release_kinetics")
@@ -275,136 +297,71 @@ def plot_fig4c():
 
 
 def plot_fig5_sensitivity():
-    """Fig. 5 directly included at 122 mm (345.8 pt) in LNCS:
-    Canvas 6.2 x 4.75 in (446 x 342 pt) -> print scale 0.775x!
-    All fonts >= 8.0 pt -> >= 6.2 pt printed!
-    Includes Exp A + Exp B + Exp C1/C2 + Exp D1 + Exp E literature PEG benchmarks."""
+    """Fig. 5 (2-panel streamlined version):
+    (a) Residual carry-over tolerance (0.001% - 1.0%) comparing Protected L vs Bare Y+/Y-.
+    (b) Reaction-time vs accuracy trade-off from 53.3 h down to 20.0 h and faster schedules."""
     expA = read_csv_dict(RSENS / "expA_residual_and_H_protection.csv")
-    expB = read_csv_dict(RSENS / "expB_origami_loss.csv")
-    expC1 = read_csv_dict(RSENS / "expC1_kinetic_rates.csv")
-    expC2 = read_csv_dict(RSENS / "expC2_incomplete_reset.csv")
     expD1 = read_csv_dict(RSENS / "expD1_timing_and_speedup.csv")
-    expE = read_csv_dict(RSENS / "expE_literature_peg.csv")
 
-    fig, axes = plt.subplots(2, 2, figsize=(6.4, 5.10))
-    fig.subplots_adjust(wspace=0.34, hspace=0.62)
-    axA, axB, axC, axD = axes.flat
+    fig, (axA, axB) = plt.subplots(1, 2, figsize=(6.4, 2.65))
+    fig.subplots_adjust(wspace=0.34)
 
-    # --- (a) Residual carry-over incl. Stahl 2014 3-cycle (0.02%), 2-cycle (0.6%), 1-cycle (4.0%) ---
+    # --- (a) Residual carry-over tolerance (pure simulation sweep: 0.001%, 0.01%, 0.1%, 1.0%) ---
     all_res = {}
     for r in expA:
         all_res[(round(float(r["residual_pct"]), 4), r["mode"])] = float(r["max_held_drift_nM"])
-    for r in expE:
-        if abs(float(r["per_wash_retention_pct"]) - 100.0) < 1e-6:
-            all_res[(round(float(r["residual_pct"]), 4), r["mode"])] = float(r["max_held_drift_nM"])
 
-    fcs = [0.001, 0.02, 0.1, 0.6, 1.0, 4.0]
-    fc_lbls = ["0.001%", "0.02%\n(3c)", "0.1%", "0.6%\n(2c)", "1.0%", "4.0%\n(1c)"]
+    fcs = [0.001, 0.01, 0.1, 1.0]
+    fc_lbls = ["0.001%", "0.01%", "0.1%", "1.0%"]
     prot_drift = [all_res[(fc, "Protected_L")] for fc in fcs]
     unprot_drift = [all_res[(fc, "Unprotected_Y")] for fc in fcs]
 
     xA = np.arange(len(fcs))
-    w = 0.36
+    w = 0.34
     axA.bar(xA - w/2, prot_drift, width=w, color=COL_F5_GOOD, label=r"Protected L ($\mathrm{Y}\cdot\mathrm{H}$)", zorder=3)
     axA.bar(xA + w/2, unprot_drift, width=w, color=COL_F5_WARN, label=r"Bare $\mathrm{Y}^+ / \mathrm{Y}^-$", zorder=3)
-    axA.axhline(0.02, color="#64748B", ls="-", lw=0.9, label="0.02 nM tol.", zorder=2)
+    axA.axhline(0.02, color="#64748B", ls="--", lw=1.0, label="0.02 nM tol.", zorder=2)
     axA.set_yscale("log")
-    axA.set_ylim(1e-8, 300.0)
-    axA.set_yticks([1e-8, 1e-6, 1e-4, 1e-2, 1e0, 1e2])
-    axA.set_yticklabels(["1e-8", "1e-6", "1e-4", "1e-2", "1", "100"], fontsize=8.1)
+    axA.set_ylim(1e-8, 30.0)
+    axA.set_yticks([1e-8, 1e-6, 1e-4, 1e-2, 1e0])
+    axA.set_yticklabels(["1e-8", "1e-6", "1e-4", "1e-2", "1"], fontsize=8.4)
     axA.set_xticks(xA)
-    axA.set_xticklabels(fc_lbls, fontsize=7.6)
-    axA.set_xlabel("Free-strand residual per PEG wash", fontsize=8.8, fontweight="bold", color=COL_TEXT, labelpad=3)
-    axA.set_ylabel("Max 10-round drift (nM)", fontsize=8.8, fontweight="bold", color=COL_TEXT)
-    axA.set_title("(a) Residual carry-over & H protection", fontsize=9.3, fontweight="bold", loc="left", pad=6, color=COL_TEXT)
+    axA.set_xticklabels(fc_lbls, fontsize=8.4)
+    axA.set_xlabel("Free-strand residual per wash", fontsize=9.0, fontweight="bold", color=COL_TEXT, labelpad=4)
+    axA.set_ylabel("Max 10-round drift (nM)", fontsize=9.0, fontweight="bold", color=COL_TEXT)
+    axA.set_title("(a) Residual carry-over & H protection", fontsize=9.5, fontweight="bold", loc="left", pad=7, color=COL_TEXT)
     axA.tick_params(colors=COL_TEXT)
-    axA.legend(frameon=False, fontsize=7.8, loc="upper left", handlelength=1.2, labelspacing=0.25)
+    axA.legend(frameon=False, fontsize=8.0, loc="upper left", handlelength=1.3, labelspacing=0.28)
     axA.grid(False)
 
-    # --- (b) Cumulative DNA origami loss (20 PEG washes, incl. p = 97% Stahl yield) ---
-    b_map = {round(float(r["per_wash_retention_pct"]), 1): (float(r["raw_round8_nM"]), float(r["norm_round8_nM"])) for r in expB}
-    for r in expE:
-        if r["scenario"] == "Pure_p97_0.001pct":
-            b_map[97.0] = (float(r["raw_R8_nM"]), float(r["norm_R8_nM"]))
-    ps = [100.0, 99.0, 97.0, 95.0]
-    raw_r8 = [b_map[p][0] for p in ps]
-    norm_r8 = [b_map[p][1] for p in ps]
-    xB = np.arange(len(ps))
-    axB.bar(xB - w/2, raw_r8, width=w, color=COL_F5_RAW, label="Raw readout", zorder=3)
-    axB.bar(xB + w/2, norm_r8, width=w, color=COL_F5_GOOD, label=r"Normalized ($\div p^{20}$)", zorder=3)
-    axB.axhline(10.0, color="#CBD5E1", ls="-", lw=0.8, zorder=1)
-    for idx_b, (xi, rv, nv) in enumerate(zip(xB, raw_r8, norm_r8)):
-        dx_l = -0.09 if idx_b == 0 else -0.02
-        dx_r = 0.09 if idx_b == 0 else 0.02
-        axB.text(xi - w/2 + dx_l, rv + 0.25, f"{rv:.1f}", ha="center", va="bottom", fontsize=7.9, color="#475569")
-        axB.text(xi + w/2 + dx_r, nv + 0.25, f"{nv:.2f}", ha="center", va="bottom", fontsize=7.9, color=COL_F5_GOOD, fontweight="bold")
-    axB.set_ylim(0, 14.5)
-    axB.set_yticks([0, 2, 4, 6, 8, 10])
-    axB.set_xticks(xB)
-    axB.set_xticklabels(["100%\n(100%)", "99%\n(81.8%)", "97%\n(54.4%)", "95%\n(35.8%)"], fontsize=8.0)
-    axB.set_xlabel(r"Per-wash retention $p$ (20-wash $p^{20}$)", fontsize=8.8, fontweight="bold", color=COL_TEXT, labelpad=3)
-    axB.set_ylabel("Address 8 output (nM)", fontsize=8.8, fontweight="bold", color=COL_TEXT)
-    axB.set_title("(b) Origami loss & model normalization", fontsize=9.3, fontweight="bold", loc="left", pad=6, color=COL_TEXT)
-    axB.tick_params(labelsize=8.2, colors=COL_TEXT)
-    axB.legend(frameon=False, ncol=2, fontsize=7.8, loc="upper center", bbox_to_anchor=(0.5, 1.02), handlelength=1.2, columnspacing=0.8)
-    axB.grid(False)
-
-    # --- (c) Kinetic rate & incomplete resetting sensitivity ---
-    c1_map = {r["case"]: float(r["max_final_error_nM"]) for r in expC1}
-    c2_map = {r["case"]: float(r["max_final_error_nM"]) for r in expC2}
-    labels_c = [
-        "Nominal", "Bind 2×", "Off 0.5×", "Mig 0.2×",
-        "Reset 300s", "L 50 nM", "R 20 nM", "Bind 0.5×", "R 10 nM"
-    ]
-    vals_c = [
-        c1_map["nominal_1.0x"], c1_map["bind_2.0x"], c1_map["off_0.5x"], c1_map["migration_0.2x"],
-        c2_map["time_300s"], c2_map["L_50nM"], c2_map["R_20nM"], c1_map["bind_0.5x"], c2_map["R_10nM"]
-    ]
-    colors_c = [COL_F5_GOOD if v <= 0.1 else COL_F5_WARN for v in vals_c]
-    yC = np.arange(len(labels_c))
-    axC.barh(yC, vals_c, height=0.64, color=colors_c, zorder=3)
-    axC.axvline(0.1, color="#64748B", ls="-", lw=0.9, label="0.1 nM tol.", zorder=2)
-    axC.set_xscale("log")
-    axC.set_xlim(5e-5, 1.5)
-    axC.set_xticks([1e-4, 1e-3, 1e-2, 1e-1, 1e0])
-    axC.set_xticklabels(["1e-4", "1e-3", "1e-2", "0.1", "1"], fontsize=8.0)
-    axC.set_yticks(yC)
-    axC.set_yticklabels(labels_c, fontsize=8.0)
-    axC.invert_yaxis()
-    axC.set_xlabel("Max 10-round final error (nM)", fontsize=8.8, fontweight="bold", color=COL_TEXT, labelpad=3)
-    axC.set_title("(c) Rate & resetting perturbations", fontsize=9.3, fontweight="bold", loc="left", pad=6, color=COL_TEXT)
-    axC.tick_params(colors=COL_TEXT)
-    axC.legend(frameon=False, fontsize=7.9, loc="upper right", handlelength=1.2)
-    axC.grid(False)
-
-    # --- (d) Operational time vs accuracy trade-off ---
+    # --- (b) Reaction-time vs accuracy trade-off ---
     hrs = [float(r["total_hours"]) for r in expD1]
     errs = [float(r["max_final_error_nM"]) for r in expD1]
     short_names = ["Nominal\n(53.3 h)", "Compact\n(20.0 h)", "Fast 1× (13.3 h)", "Fast 2× (10.0 h)", "Ultra 4× (5.0 h)"]
-    axD.plot(hrs, errs, "-o", color=COL_F5_LINE, lw=1.7, ms=5.8, mfc=COL_F5_GOOD, mec=COL_F5_LINE, zorder=3)
-    axD.axhline(0.1, color="#64748B", ls="-", lw=0.9, label="0.1 nM tol.", zorder=2)
+    axB.plot(hrs, errs, "-o", color=COL_F5_LINE, lw=1.7, ms=5.8, mfc=COL_F5_GOOD, mec=COL_F5_LINE, zorder=3)
+    axB.axhline(0.1, color="#64748B", ls="--", lw=1.0, label="0.1 nM tol.", zorder=2)
     ann_specs = [
-        ((-4, 17), "center"),
-        ((0, -23), "center"),
+        ((-4, 18), "center"),
+        ((2, -22), "center"),
         ((8, 4), "left"),
         ((8, 6), "left"),
         ((8, 5), "left"),
     ]
     for h, e, nm, ((dx, dy), ha) in zip(hrs, errs, short_names, ann_specs):
-        axD.annotate(nm, (h, e), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center",
-                     fontsize=7.9, fontweight="bold" if h in (53.333333333333336, 20.0) else "normal",
+        axB.annotate(nm, (h, e), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center",
+                     fontsize=8.0, fontweight="bold" if h in (53.333333333333336, 20.0) else "normal",
                      color=COL_F5_GOOD if h == 20.0 else COL_TEXT)
-    axD.set_yscale("log")
-    axD.set_xlim(0, 62)
-    axD.set_ylim(2e-3, 4.5)
-    axD.set_yticks([1e-2, 1e-1, 1e0])
-    axD.set_yticklabels(["0.01", "0.1", "1"], fontsize=8.2)
-    axD.set_xlabel("Total 10-round reaction time (h)", fontsize=8.8, fontweight="bold", color=COL_TEXT, labelpad=3)
-    axD.set_ylabel("Max 10-round final error (nM)", fontsize=8.8, fontweight="bold", color=COL_TEXT)
-    axD.set_title("(d) Reaction-time vs. accuracy trade-off", fontsize=9.3, fontweight="bold", loc="left", pad=6, color=COL_TEXT)
-    axD.tick_params(labelsize=8.2, colors=COL_TEXT)
-    axD.legend(frameon=False, fontsize=7.9, loc="upper right", handlelength=1.2)
-    axD.grid(False)
+    axB.set_yscale("log")
+    axB.set_xlim(0, 62)
+    axB.set_ylim(2e-3, 4.5)
+    axB.set_yticks([1e-2, 1e-1, 1e0])
+    axB.set_yticklabels(["0.01", "0.1", "1"], fontsize=8.4)
+    axB.set_xlabel("Total 10-round reaction time (h)", fontsize=9.0, fontweight="bold", color=COL_TEXT, labelpad=4)
+    axB.set_ylabel("Max 10-round final error (nM)", fontsize=9.0, fontweight="bold", color=COL_TEXT)
+    axB.set_title("(b) Reaction-time vs. accuracy trade-off", fontsize=9.5, fontweight="bold", loc="left", pad=7, color=COL_TEXT)
+    axB.tick_params(labelsize=8.4, colors=COL_TEXT)
+    axB.legend(frameon=False, fontsize=8.0, loc="upper right", handlelength=1.3)
+    axB.grid(False)
 
     save_all(fig, "fig5_sensitivity_and_efficiency")
 

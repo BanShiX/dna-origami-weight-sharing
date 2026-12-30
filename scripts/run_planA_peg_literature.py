@@ -20,7 +20,7 @@ from run_planA_sensitivity import _init_worker, run_single_case
 def main():
     t0 = time.time()
     root = Path(__file__).resolve().parent.parent
-    crn_path = root / "model" / "web_10addr_1based.crn"
+    crn_path = root / "model" / "ten_rounds_model.crn"
     out = root / "results" / "results_sensitivity"
     out.mkdir(parents=True, exist_ok=True)
 

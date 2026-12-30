@@ -1,6 +1,6 @@
 """
 Plan A (Direct Strand-Displacement Protected Reloading) - 10-Round Simulation Runner
-Directly parses the official Visual DSD Web compiled CRN (`model/web_10addr_1based.crn`),
+Directly parses the official Visual DSD Web compiled CRN (`model/ten_rounds_model.crn`),
 verifies exact strand-anchor conservation laws, and integrates all 40 kinetic stages
 (10 rounds x {compute, write, clear, reload} + 20 PEG washes) using SciPy BDF with
 exact analytical Jacobian (cross-checked against LSODA).
@@ -510,7 +510,7 @@ def main():
     out_dir = root / "results" / "results_10rounds"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    model = load_crn(root / "model" / "web_10addr_1based.crn")
+    model = load_crn(root / "model" / "ten_rounds_model.crn")
     print(f"Loaded official Visual DSD CRN: {model['n_sp']} species, {model['n_rx']} directed reactions "
           f"({int(model['keep'].sum())} anchored, {int((~model['keep']).sum())} free).")
 
